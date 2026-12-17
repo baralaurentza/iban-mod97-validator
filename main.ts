@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 
 // Fastest Bulk IBAN Checksum Validator in Node.
+// Entrypoint is main.ts (Node 22 type stripping);
+// the code is plain JavaScript, valid TypeScript.
 // Free entry ($0.00 verified on detail + API),
 // $2 / 3 places, final 2026-12-21 11:00 WIB.
 // Contract: one candidate IBAN per line in
@@ -33,6 +35,8 @@ import fs from 'node:fs';
 // are stored, so a hostile line cannot overflow
 // the reused buffer or change the country code.
 
+// Reused across lines: verdicts are synchronous,
+// so no line can observe another line's codes.
 const codes = new Uint8Array(34);
 
 function verdict(buf, start, end) {
